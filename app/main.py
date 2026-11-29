@@ -45,5 +45,4 @@ def health(session: DbSession) -> dict[str, str]:
 
 @app.get("/version", tags=["Диагностика"], summary="Версия API")
 def api_version() -> dict[str, str]:
-    return {"version": app.version}
-
+    return {"version": app.version, "name": app.title}
