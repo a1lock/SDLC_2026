@@ -1,0 +1,15 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "plaintext-config-password"
+description = "Literal password or JWT secret in configuration"
+regex = '''(?im)^[ \t]*["']?(?:[A-Z0-9_]*PASSWORD|JWT_SECRET)["']?[ \t]*[:=][ \t]*["']?([A-Za-z0-9_@.!+%/=-]+)["']?[ \t]*(?:[,#][^\r\n]*)?\r?$'''
+path = '''(?i)(?:^|/)(?:\.env(?:\.[^/]+)?|[^/]+\.(?:env|ya?ml))$'''
+secretGroup = 1
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''(?:^|/)\.github/workflows/ci\.yml$''']
+regexTarget = "match"
+regexes = ['''^[ \t]*POSTGRES_PASSWORD:[ \t]*sklad[ \t]*\r?$''']
