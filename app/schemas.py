@@ -112,6 +112,7 @@ class MaterialBase(BaseModel):
     class_code: Str10
     group_code: Str10
     name: Str255
+    description: Str255 | None = None
 
 
 class MaterialCreate(MaterialBase):
@@ -125,6 +126,7 @@ class MaterialOut(ORMModel):
     class_code: str
     group_code: str
     name: str
+    description: str | None = None
 
 
 class UnitBase(BaseModel):
