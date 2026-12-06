@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 0gEGtnxKp95oIWUccebBnNSiH2KDDaQBuX4kirttpihE1SKxt6PwxBlZbrqXZzR
+\restrict mDUOXs77IkfoL62Ux12Jv3midizZvNBwU9tVlt87176qZUaWTYkEmODUAtAt83s
 
 -- Dumped from database version 17.12 (Debian 17.12-1.pgdg13+1)
 -- Dumped by pg_dump version 17.12 (Debian 17.12-1.pgdg13+1)
@@ -290,6 +290,13 @@ ALTER TABLE ONLY public.users
 
 
 --
+-- Name: ix_materials_name; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX ix_materials_name ON public.materials USING btree (name);
+
+
+--
 -- Name: ix_storage_units_material_supplier; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -354,5 +361,5 @@ ALTER TABLE ONLY public.storage_units
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 0gEGtnxKp95oIWUccebBnNSiH2KDDaQBuX4kirttpihE1SKxt6PwxBlZbrqXZzR
+\unrestrict mDUOXs77IkfoL62Ux12Jv3midizZvNBwU9tVlt87176qZUaWTYkEmODUAtAt83s
 
