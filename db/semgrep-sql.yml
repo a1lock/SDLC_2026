@@ -1,0 +1,12 @@
+rules:
+  - id: postgres-role-password-literal
+    languages: [generic]
+    severity: ERROR
+    message: "SQL содержит пароль в команде создания или изменения роли PostgreSQL."
+    pattern-regex: "(?im)^\\s*(?:CREATE|ALTER)\\s+(?:ROLE|USER)\\b[^;]*?\\bPASSWORD\\s+'"
+
+  - id: postgres-grant-all-to-public
+    languages: [generic]
+    severity: ERROR
+    message: "SQL выдает все привилегии роли PUBLIC."
+    pattern-regex: "(?im)^\\s*GRANT\\s+ALL(?:\\s+PRIVILEGES)?\\s+ON\\s+[^;]*?\\bTO\\s+PUBLIC\\b"
