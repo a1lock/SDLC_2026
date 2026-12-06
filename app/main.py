@@ -18,7 +18,7 @@ DESCRIPTION = """
 
 setup_logging(get_settings().log_level)
 
-app = FastAPI(title="ИС «Склад»", version="1.0.0", description=DESCRIPTION)
+app = FastAPI(title="ИС «Склад»", version="1.0.1", description=DESCRIPTION)
 register_exception_handlers(app)
 
 app.include_router(auth.router)
@@ -42,3 +42,7 @@ def health(session: DbSession) -> dict[str, str]:
     except SQLAlchemyError:
         raise HTTPException(status_code=503, detail=DB_UNAVAILABLE_MESSAGE) from None
     return {"status": "ok", "database": "ok"}
+
+@app.get("/version", tags=["Диагностика"], summary="Версия API")
+def api_version() -> dict[str, str]:
+    return {"version": app.version, "name": app.title}
