@@ -56,6 +56,8 @@ class Material(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
+    __table_args__ = (Index("ix_materials_name", "name"),)
+
 
 class Unit(Base):
 
