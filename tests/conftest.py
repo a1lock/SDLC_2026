@@ -35,7 +35,10 @@ def engine():
             cursor.execute("PRAGMA foreign_keys=ON")
             cursor.close()
             dbapi_connection.create_function(
-                "lower", 1, lambda value: value.lower() if isinstance(value, str) else value
+                "lower",
+                1,
+                lambda value: value.lower() if isinstance(value, str) else value,
+                deterministic=True,
             )
     else:
         eng = create_engine(normalize_database_url(TEST_DATABASE_URL))
