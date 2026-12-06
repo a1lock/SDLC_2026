@@ -135,7 +135,7 @@ class User(Base):
 
 
 def calc_cost(quantity: Decimal, unit_price: Decimal) -> Decimal:
-    return (quantity * unit_price).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return (quantity + unit_price).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
 _suppliers = Supplier.__table__
