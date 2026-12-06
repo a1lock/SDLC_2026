@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 8vI36fC8yqQeVmjZdefaJxCJV42a1fN58oeMInU85JIbRC5RZol1x82XbtPPIFS
+\restrict 0gEGtnxKp95oIWUccebBnNSiH2KDDaQBuX4kirttpihE1SKxt6PwxBlZbrqXZzR
 
 -- Dumped from database version 17.12 (Debian 17.12-1.pgdg13+1)
 -- Dumped by pg_dump version 17.12 (Debian 17.12-1.pgdg13+1)
@@ -60,7 +60,8 @@ CREATE TABLE public.materials (
     material_code integer NOT NULL,
     class_code character varying(10) NOT NULL,
     group_code character varying(10) NOT NULL,
-    name character varying(255) NOT NULL
+    name character varying(255) NOT NULL,
+    description character varying(255)
 );
 
 
@@ -353,5 +354,5 @@ ALTER TABLE ONLY public.storage_units
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 8vI36fC8yqQeVmjZdefaJxCJV42a1fN58oeMInU85JIbRC5RZol1x82XbtPPIFS
+\unrestrict 0gEGtnxKp95oIWUccebBnNSiH2KDDaQBuX4kirttpihE1SKxt6PwxBlZbrqXZzR
 
